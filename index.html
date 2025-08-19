@@ -1,22 +1,1268 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Document</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Description">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米芽Miya - 创新数字体验</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6C63FF',
+                        secondary: '#FF6584',
+                        dark: '#121212',
+                        light: '#F5F5F7',
+                        accent: '#00F5D4',
+                        discord: '#5865F2'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            }
+            .text-glow {
+                text-shadow: 0 0 10px rgba(108, 99, 255, 0.5), 
+                             0 0 20px rgba(108, 99, 255, 0.3);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(108, 99, 255, 0.2);
+            }
+            .card-zoom {
+                @apply overflow-hidden;
+            }
+            .card-zoom-image {
+                @apply w-full h-full transition-all duration-700 ease-in-out;
+            }
+            .card-zoom:hover .card-zoom-image {
+                @apply scale-110;
+            }
+        }
+    </style>
+    
+    <!-- 额外样式 -->
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+        
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #6C63FF;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .language-btn {
+            transition: transform 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            transform: rotate(30deg);
+        }
+        
+        .clickable-image {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .clickable-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.2);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.15);
+        }
+        
+        .section-divider {
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, #6C63FF, transparent);
+            margin: 2rem auto;
+        }
+        
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+
+        /* 业务范围卡片样式 */
+        .service-card {
+            position: relative;
+            height: 100%;
+            border: 1px solid rgba(108, 99, 255, 0.15);
+            background-color: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background-color: #6C63FF;
+            transition: all 0.5s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(108, 99, 255, 0.4);
+            box-shadow: 0 20px 35px -10px rgba(108, 99, 255, 0.15);
+        }
+        
+        .service-card:hover::before {
+            left: 0;
+        }
+        
+        .service-card .service-icon {
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            background-color: rgba(108, 99, 255, 0.2);
+        }
+        
+        .service-card h3 {
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover h3 {
+            color: #6C63FF;
+            transform: translateX(5px);
+        }
+        
+        .service-card .service-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-tag {
+            background-color: rgba(108, 99, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .service-card .read-more {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover .read-more {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 核心优势卡片悬停动画效果 */
+        .feature-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            perspective: 1000px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02) rotateX(5deg);
+        }
+        
+        .feature-card:hover .feature-image-container {
+            box-shadow: 0 20px 30px -15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .feature-card:hover .feature-image {
+            transform: scale(1.1);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background-color: rgba(108, 99, 255, 0.2);
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .feature-card:hover h3 {
+            color: #6C63FF;
+            text-shadow: 0 0 10px rgba(108, 99, 255, 0.3);
+        }
+        
+        .feature-image-container {
+            transition: all 0.5s ease;
+            border-radius: 2xl;
+            overflow: hidden;
+        }
+        
+        .feature-image {
+            transition: transform 0.7s ease;
+        }
+        
+        .feature-content {
+            transition: all 0.5s ease;
+            border-radius: 2xl;
+        }
+        
+        .feature-card:hover .feature-content {
+            border-color: rgba(108, 99, 255, 0.4);
+            box-shadow: 0 15px 30px -10px rgba(108, 99, 255, 0.1);
+        }
+    </style>
 </head>
-<body>
-  <div id="app"></div>
-  <script>
-    window.$docsify = {
-      name: '',
-      repo: ''
-    }
-  </script>
-  <!-- Docsify v4 -->
-  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
-</body>
-</html>
+<body class="bg-dark text-light font-sans">
+    <!-- 星空背景 -->
+    <canvas id="stars"></canvas>
+    
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 bg-dark/70 bg-blur border-b border-primary/20">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold text-glow flex items-center">
+                <span class="text-primary mr-1"><i class="fa fa-gamepad"></i></span>
+                <span>米芽Miya</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link">关于我们</a>
+                <a href="#services" class="nav-link">业务范围</a>
+                <a href="#features" class="nav-link">核心优势</a>
+                <a href="#cases" class="nav-link">成功案例</a>
+                <a href="#products" class="nav-link">产品中心</a>
+                <a href="#contact" class="nav-link">联系我们</a>
+            </div>
+            
+            <!-- 语言切换按钮 -->
+            <button id="languageToggle" class="language-btn p-2 rounded-full bg-primary/20 hover:bg-primary/40 transition-colors">
+                <i class="fa fa-globe text-primary text-xl"></i>
+            </button>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuToggle" class="md:hidden p-2">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-dark/90 bg-blur border-t border-primary/20">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#about" class="py-2">关于我们</a>
+                <a href="#services" class="py-2">业务范围</a>
+                <a href="#features" class="py-2">核心优势</a>
+                <a href="#cases" class="py-2">成功案例</a>
+                <a href="#products" class="py-2">产品中心</a>
+                <a href="#contact" class="py-2">联系我们</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 英雄区域 -->
+    <header class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-display font-bold mb-6 text-shadow leading-tight">
+                <span class="text-primary">米芽</span>Miya
+            </h1>
+            <p class="text-[clamp(1.2rem,3vw,1.8rem)] mb-10 max-w-3xl mx-auto text-light/80" data-i18n="slogan">创造沉浸式数字体验的创新工作室</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#services" class="px-8 py-3 bg-primary hover:bg-primary/80 rounded-full font-medium transition-colors">
+                    了解我们的服务
+                </a>
+                <a href="#contact" class="px-8 py-3 bg-transparent border border-primary/50 hover:border-primary rounded-full font-medium transition-colors">
+                    联系我们
+                </a>
+            </div>
+        </div>
+        
+        <!-- 装饰元素 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fa fa-angle-down text-2xl text-primary/70"></i>
+        </div>
+    </header>
+    
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow" data-i18n="about.title">
+                关于我们
+            </h2>
+            <div class="section-divider"></div>
+            
+            <!-- 图片在上，文字在下的布局 -->
+            <div class="max-w-5xl mx-auto">
+                <!-- 图片部分 -->
+                <div class="mb-10 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-lg clickable-image">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/27aa51d58b6c46ac97725bbb9ed93e01~tplv-a9rns2rl98-image.image?rcl=202508181614174F2B8F66D9D282A68D5D&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756109661&amp;x-signature=y4Hi7vNVUtvj%2F0f37zym2PupRb8%3D" alt="米芽Miya公司办公环境" class="w-full h-auto">
+                </div>
+                
+                <!-- 文字部分 -->
+                <div class="bg-dark/60 bg-blur rounded-2xl p-8 md:p-12 border border-primary/20 shadow-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-primary" data-i18n="about.founded">长沙米芽科技</h3>
+                    <p class="mb-4 text-light/80" data-i18n="about.description">&nbsp; &nbsp; &nbsp; 米芽是一家专注于 Unreal Engine (UE) 技术的新锐团队。我们规模精干，以高品质游戏开发、UE程序定制与外包、专业游戏买量视频制作为核心能力。我们专注于打造卓越的数字体验。我们汇聚了行业内顶尖人才，致力于将创新理念转化为令人惊叹的数字产品。</p>
+                    <p class="mb-6 text-light/80">虽初创伊始，但我们凭借扎实的UE技术功底与高效执行力，致力于为客户提供专业可靠的解决方案。诚邀各方伙伴携手，共创精彩数字内容！</p>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span data-i18n="about.quality">品质保证</span>
+                        </span>
+                        <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                            <i class="fa fa-lightbulb-o text-primary mr-2"></i>
+                            <span data-i18n="about.innovation">持续创新</span>
+                        </span>
+                        <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                            <i class="fa fa-users text-primary mr-2"></i>
+                            <span data-i18n="about.collaboration">协作精神</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 业务范围（重新设计后） -->
+    <section id="services" class="py-20 relative bg-gradient-to-b from-dark to-dark/90">
+        <!-- 背景装饰效果 -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-80 h-80 bg-secondary/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow" data-i18n="services.title">
+                业务范围
+            </h2>
+            <div class="section-divider"></div>
+            <p class="text-center max-w-3xl mx-auto mb-16 text-light/80">我们提供全方位的数字创意服务，从概念设计到产品落地，为客户打造卓越的数字体验</p>
+            
+            <!-- 网格布局的服务卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- 服务1 -->
+                <div class="service-card rounded-2xl">
+                    <!-- 顶部图片区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/0/1200/600" alt="软件开发服务" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    
+                    <!-- 内容区域 -->
+                    <div class="p-6">
+                        <div class="service-icon w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                            <i class="fa fa-code text-2xl text-primary"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="services.development.title">软件开发</h3>
+                        
+                        <p class="text-light/70 mb-6" data-i18n="services.development.description">我们提供定制化软件开发服务，从功能性插件到企业级解决方案，满足各种业务需求。我们的开发团队精通多种编程语言和框架，能够快速响应客户需求并提供高效解决方案。</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">Unreal Engine插件</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">自定义工具开发</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">API集成</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">性能优化</span>
+                        </div>
+                        
+                        <div class="read-more flex items-center text-primary font-medium">
+                            <span>了解更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 服务2 -->
+                <div class="service-card rounded-2xl">
+                    <!-- 顶部图片区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/pgc-image/30fdd023062d4235914c0d07381df1ed" alt="游戏开发服务" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    
+                    <!-- 内容区域 -->
+                    <div class="p-6">
+                        <div class="service-icon w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                            <i class="fa fa-gamepad text-2xl text-primary"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="services.game.title">游戏开发</h3>
+                        
+                        <p class="text-light/70 mb-6" data-i18n="services.game.description">专注于高品质游戏开发，从独立游戏到AAA级大作，我们打造引人入胜的游戏体验。我们的团队拥有丰富的游戏开发经验，能够从概念设计到上线运营提供全流程服务。</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">游戏原型设计</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">全流程开发</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">关卡设计</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">游戏测试</span>
+                        </div>
+                        
+                        <div class="read-more flex items-center text-primary font-medium">
+                            <span>了解更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 服务3 -->
+                <div class="service-card rounded-2xl">
+                    <!-- 顶部图片区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c707b8f072aa4cac96b3e375c9566925~tplv-a9rns2rl98-image.image?rcl=20250819224957CD0BBB482142944D22E1&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756219801&amp;x-signature=CRBhWo6c4v%2FPCN7ablwcNp5x9xU%3D" alt="VR/AR内容制作" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    
+                    <!-- 内容区域 -->
+                    <div class="p-6">
+                        <div class="service-icon w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                            <i class="fa fa-vr-cardboard text-2xl text-primary"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="services.vr.title">VR/AR 内容</h3>
+                        
+                        <p class="text-light/70 mb-6" data-i18n="services.vr.description">创造沉浸式虚拟现实和增强现实体验，为教育、娱乐和商业领域提供创新解决方案。我们利用最新的VR/AR技术，打造令人惊叹的交互体验。</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">VR游戏</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">AR应用</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">虚拟展览</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">模拟训练</span>
+                        </div>
+                        
+                        <div class="read-more flex items-center text-primary font-medium">
+                            <span>了解更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 服务4 -->
+                <div class="service-card rounded-2xl">
+                    <!-- 顶部图片区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/110efe0c7184436ab9a2c8304879c2d5~tplv-a9rns2rl98-image.image?rcl=2025081922503699F0F9D147E00A4D3BE8&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756219840&amp;x-signature=ym3Ng7DSuj6IrfGtixgROeZ%2FEJo%3D" alt="广告视频制作服务" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    
+                    <!-- 内容区域 -->
+                    <div class="p-6">
+                        <div class="service-icon w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                            <i class="fa fa-cloud text-2xl text-primary"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="services.cloud.title">广告视频制作服务</h3>
+                        
+                        <p class="text-light/70 mb-6" data-i18n="services.cloud.description">基于Unreal Engine引擎，提供专业游戏买量视频创意与制作服务，产出电影级画质、高转化率的广告素材。我们的团队熟悉游戏营销特点，能够制作出吸引目标用户的高质量广告内容。</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">游戏宣传片</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">实机演示</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">创意广告</span>
+                            <span class="service-tag px-3 py-1 bg-primary/10 rounded-full text-xs">特效包装</span>
+                        </div>
+                        
+                        <div class="read-more flex items-center text-primary font-medium">
+                            <span>了解更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 核心优势 -->
+    <section id="features" class="py-20 relative bg-gradient-to-b from-dark/90 to-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow">核心优势</h2>
+            <div class="section-divider"></div>
+            <p class="text-center max-w-3xl mx-auto mb-16 text-light/80">我们凭借专业的技术能力和创新的服务理念，为客户提供卓越的数字体验解决方案</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                <!-- 优势1 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/3/800/500" alt="技术实力" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-cogs text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">强大的技术实力</h3>
+                        <p class="text-light/70 text-center">我们的团队拥有深厚的技术积累和丰富的项目经验，精通Unreal Engine等先进技术，能够解决各种复杂的技术难题。</p>
+                    </div>
+                </div>
+                
+                <!-- 优势2 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/20/800/500" alt="创新能力" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-lightbulb-o text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">卓越的创新能力</h3>
+                        <p class="text-light/70 text-center">我们注重创意和创新，不断探索数字体验的新可能，为客户提供具有竞争力和创新性的解决方案。</p>
+                    </div>
+                </div>
+                
+                <!-- 优势3 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/26/800/500" alt="品质保证" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-check-circle text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">严格的品质控制</h3>
+                        <p class="text-light/70 text-center">我们建立了完善的质量控制体系，从概念设计到最终交付，每一个环节都经过严格的质量检验。</p>
+                    </div>
+                </div>
+                
+                <!-- 优势4 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/48/800/500" alt="高效沟通" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-comments text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">高效的沟通机制</h3>
+                        <p class="text-light/70 text-center">我们重视与客户的沟通，建立了高效的沟通机制，确保能够准确理解客户需求并及时反馈项目进展。</p>
+                    </div>
+                </div>
+                
+                <!-- 优势5 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/42/800/500" alt="定制服务" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-sliders text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">灵活的定制服务</h3>
+                        <p class="text-light/70 text-center">我们能够根据客户的具体需求提供定制化的解决方案，满足不同行业、不同规模客户的个性化需求。</p>
+                    </div>
+                </div>
+                
+                <!-- 优势6 -->
+                <div class="flex flex-col feature-card">
+                    <div class="mb-6 feature-image-container">
+                        <img src="https://picsum.photos/id/60/800/500" alt="售后支持" class="w-full h-auto feature-image">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 feature-content">
+                        <div class="feature-icon">
+                            <i class="fa fa-life-ring text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">完善的售后支持</h3>
+                        <p class="text-light/70 text-center">我们提供全方位的售后支持服务，确保客户在项目交付后能够获得持续的技术支持和维护服务。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 成功案例 -->
+    <section id="cases" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow">成功案例</h2>
+            <div class="section-divider"></div>
+            <p class="text-center max-w-3xl mx-auto mb-16 text-light/80">我们与各行业客户合作，打造了众多成功的数字体验项目，赢得了客户的广泛认可</p>
+            
+            <div class="max-w-6xl mx-auto space-y-20">
+                <!-- 案例1 -->
+                <div class="flex flex-col">
+                    <div class="mb-8 rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/449144f41d224fb2a1e2f5dcf4040f95~tplv-a9rns2rl98-image.image?rcl=202508192253534818293214AA923A6D90&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756220044&amp;x-signature=4v%2B%2Bq8fCAL8Us5dONFPXyLjcqEA%3D" alt="AAA级游戏开发项目" class="w-full h-auto">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-8 border border-primary/20 shadow-xl">
+                        <h3 class="text-2xl font-bold mb-4">自研游戏开发项目</h3>
+                        <p class="text-light/70 mb-6">我们为知名游戏发行商开发的开放世界动作冒险游戏，采用最新的Unreal Engine技术，实现了电影级别的视觉效果和流畅的游戏体验。游戏上线后获得了玩家和评论家的一致好评，全球销量突破200万份。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">项目周期</h4>
+                                <p class="text-light/70">18个月</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">团队规模</h4>
+                                <p class="text-light/70">35人</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">技术亮点</h4>
+                                <p class="text-light/70">动态全局光照、程序化生成</p>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center px-6 py-2 bg-primary/20 hover:bg-primary/30 rounded-lg font-medium transition-colors">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例2 -->
+                <div class="flex flex-col">
+                    <div class="mb-8 rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f517186eefc1409a99206f2f1df1848d~tplv-a9rns2rl98-image.image?rcl=20250819225322B5C0DB4037CE90529F1C&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756220006&amp;x-signature=821cogLQ97UxGNehlqgAmTmx3nc%3D" alt="虚拟展馆项目" class="w-full h-auto">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-8 border border-primary/20 shadow-xl">
+                        <h3 class="text-2xl font-bold mb-4">虚拟展馆项目</h3>
+                        <p class="text-light/70 mb-6">我们为某知名博物馆打造的虚拟展馆项目，利用VR技术重现了珍贵文物和历史场景，让用户可以足不出户就能获得沉浸式的博物馆体验。项目上线后访问量突破100万次，受到文化界的广泛关注。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">项目周期</h4>
+                                <p class="text-light/70">6个月</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">团队规模</h4>
+                                <p class="text-light/70">12人</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">技术亮点</h4>
+                                <p class="text-light/70">VR交互、文物数字化</p>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center px-6 py-2 bg-primary/20 hover:bg-primary/30 rounded-lg font-medium transition-colors">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例3 -->
+                <div class="flex flex-col">
+                    <div class="mb-8 rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://picsum.photos/id/237/1200/600" alt="游戏广告视频制作" class="w-full h-auto">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-8 border border-primary/20 shadow-xl">
+                        <h3 class="text-2xl font-bold mb-4">游戏广告视频制作</h3>
+                        <p class="text-light/70 mb-6">我们为多家游戏公司制作的游戏宣传视频，采用Unreal Engine实时渲染技术，制作效率比传统CG方式提高50%，同时保持了电影级的视觉质量。这些视频在各大平台投放后，平均点击率提升了30%。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">项目周期</h4>
+                                <p class="text-light/70">2-4周/个</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">制作数量</h4>
+                                <p class="text-light/70">50+</p>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl">
+                                <h4 class="text-primary font-bold mb-1">技术亮点</h4>
+                                <p class="text-light/70">实时渲染、特效合成</p>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center px-6 py-2 bg-primary/20 hover:bg-primary/30 rounded-lg font-medium transition-colors">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品中心 -->
+    <section id="products" class="py-20 relative bg-gradient-to-b from-dark to-dark/90">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow">产品中心</h2>
+            <div class="section-divider"></div>
+            <p class="text-center max-w-3xl mx-auto mb-16 text-light/80">我们开发了一系列高品质的数字产品和工具，为开发者和创作者提供强大的支持</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                <!-- 产品1 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b2d53d00e9704c4696bc72bca634e25c~tplv-a9rns2rl98-image.image?rcl=20250818170927D934D16132C105BB2444&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756112968&amp;x-signature=tty0JrXHc19jyEiVqs%2BlrRBfZDs%3D" alt="魔方系统" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">魔方系统</h3>
+                        <p class="text-light/70 mb-4">基于UE5的魔方系统，可配置的魔方材质、魔方动画，支持58阶超大魔方，中英文双注释。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-primary/80 rounded-full text-xs">最新版本</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品2 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f08d967272fe4cca91b723bbcf779b26~tplv-a9rns2rl98-image.image?rcl=202508181718248C40646BB93D07E96F7C&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756113504&amp;x-signature=624pi%2B0eWIGrOlmPq0ZxHCngHRI%3D" alt="Shadertoy转换工具" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">Shadertoy convert to material plugins</h3>
+                        <p class="text-light/70 mb-4">使用插件中的控件直接将从shadertoy复制的代码转换为material，大大提高特效开发效率。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-secondary/80 rounded-full text-xs">支持ue5.6</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品3 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/160/800/500" alt="特效素材库" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">特效素材库</h3>
+                        <p class="text-light/70 mb-4">包含100+高品质粒子特效和视觉效果素材，可直接用于游戏和互动内容开发，支持一键导入UE引擎。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-secondary/80 rounded-full text-xs">支持ue5.6</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品4 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/180/800/500" alt="角色动画系统" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">高级角色动画系统</h3>
+                        <p class="text-light/70 mb-4">基于UE5的角色动画系统，包含1000+动画片段和先进的动画融合技术，支持各种角色类型。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-secondary/80 rounded-full text-xs">专业版</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品5 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/190/800/500" alt="程序化地形生成工具" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">程序化地形生成工具</h3>
+                        <p class="text-light/70 mb-4">快速生成高品质地形的UE插件，支持多种地形类型和生态系统，可一键生成植被和地形细节。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-secondary/80 rounded-full text-xs">专业版</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品6 -->
+                <div class="flex flex-col">
+                    <div class="mb-6 rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/201/800/500" alt="UI界面组件库" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="bg-dark/60 bg-blur rounded-2xl p-6 border border-primary/20 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">游戏UI界面组件库</h3>
+                        <p class="text-light/70 mb-4">包含50+高品质游戏UI组件，支持各种游戏类型，可自定义主题和动画效果，易于集成和扩展。</p>
+                        
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="px-3 py-1 bg-primary/80 rounded-full text-xs">免费版</span>
+                            <a href="#" class="text-primary hover:text-primary/80 transition-colors">
+                                <i class="fa fa-arrow-right mr-1"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center px-8 py-3 bg-primary/20 hover:bg-primary/30 rounded-full font-medium transition-colors">
+                    <span>查看全部产品</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 relative bg-gradient-to-b from-dark/90 to-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-display font-bold mb-4 text-center text-glow" data-i18n="contact.title">
+                联系我们
+            </h2>
+            <div class="section-divider"></div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- 左侧：联系信息 -->
+                    <div class="flex flex-col">
+                        <h3 class="text-2xl font-bold mb-8" data-i18n="contact.getInTouch">联系方式</h3>
+                        
+                        <!-- 公司地址 -->
+                        <div class="bg-dark/40 p-5 rounded-xl border border-primary/20 hover-lift mb-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1" data-i18n="contact.location">公司地址</h4>
+                                    <p class="text-light/70 mb-2">湖南省长沙市岳麓区麓谷企业广场F3栋</p>
+                                    <a href="#" class="text-sm text-primary hover:underline flex items-center transition-colors">
+                                        <span data-i18n="contact.viewMap">查看地图</span>
+                                        <i class="fa fa-map ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Discord -->
+                        <div class="bg-dark/40 p-5 rounded-xl border border-discord/30 hover-lift mb-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-discord/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                    <i class="fa fa-comments text-discord text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1 text-discord">Discord</h4>
+                                    <p class="text-light/70 mb-2">加入我们的Discord社区</p>
+                                    <a href="#" class="text-sm text-discord hover:underline flex items-center transition-colors">
+                                        <span>访问服务器</span>
+                                        <i class="fa fa-external-link ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 电子邮件 -->
+                        <div class="bg-dark/40 p-5 rounded-xl border border-primary/20 hover-lift mb-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1" data-i18n="contact.email">电子邮件</h4>
+                                    <p class="text-light/70 mb-2">1150330484@qq.com</p>
+                                    <a href="mailto:1150330484@qq.com" class="text-sm text-primary hover:underline flex items-center transition-colors">
+                                        <span data-i18n="contact.sendEmail">发送邮件</span>
+                                        <i class="fa fa-paper-plane ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 电话 -->
+                        <div class="bg-dark/40 p-5 rounded-xl border border-primary/20 hover-lift mb-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1" data-i18n="contact.phone">电话</h4>
+                                    <p class="text-light/70 mb-2">+86 15574840780</p>
+                                    <a href="tel:+8615574840780" class="text-sm text-primary hover:underline flex items-center transition-colors">
+                                        <span data-i18n="contact.makeCall">拨打电话</span>
+                                        <i class="fa fa-phone-square ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 关注我们 -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6" data-i18n="contact.followUs">关注我们</h3>
+                            
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <!-- YouTube -->
+                                <a href="https://www.youtube.com/channel/UCBWiEUZebxLQ29J-SjmkEmw" class="social-icon flex items-center p-3 bg-[#FF0000]/10 rounded-lg border border-[#FF0000]/30">
+                                    <i class="fa fa-youtube-play text-[#FF0000] text-xl mr-3"></i>
+                                    <span>YouTube</span>
+                                </a>
+                                
+                                <!-- Twitter -->
+                                <a href="#" class="social-icon flex items-center p-3 bg-[#1DA1F2]/10 rounded-lg border border-[#1DA1F2]/30">
+                                    <i class="fa fa-twitter text-[#1DA1F2] text-xl mr-3"></i>
+                                    <span>Twitter</span>
+                                </a>
+                                
+                                <!-- 微信 -->
+                                <a href="#" class="social-icon flex items-center p-3 bg-[#07C160]/10 rounded-lg border border-[#07C160]/30">
+                                    <i class="fa fa-weixin text-[#07C160] text-xl mr-3"></i>
+                                    <span>微信</span>
+                                </a>
+                                
+                                <!-- 微博 -->
+                                <a href="#" class="social-icon flex items-center p-3 bg-[#E6162D]/10 rounded-lg border border-[#E6162D]/30">
+                                    <i class="fa fa-weibo text-[#E6162D] text-xl mr-3"></i>
+                                    <span>微博</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧：图片在上，文字在下 -->
+                    <div class="flex flex-col">
+                        <h3 class="text-2xl font-bold mb-8" data-i18n="contact.collaboration" data-default="合作咨询">合作咨询</h3>
+                        
+                        <!-- 图片部分 - 已缩小尺寸 -->
+                        <div class="mb-8 rounded-2xl overflow-hidden shadow-lg mx-auto max-w-md">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/27aa51d58b6c46ac97725bbb9ed93e01~tplv-a9rns2rl98-image.image?rcl=202508181614174F2B8F66D9D282A68D5D&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756109661&amp;x-signature=y4Hi7vNVUtvj%2F0f37zym2PupRb8%3D" alt="米芽团队合作洽谈场景" class="w-full h-auto">
+                        </div>
+                        
+                        <!-- 文字部分 -->
+                        <div class="bg-dark/60 bg-blur rounded-2xl p-8 border border-primary/20 shadow-xl flex-grow">
+                            <p class="text-light/80 mb-4">
+                                无论您是想咨询项目合作、技术支持，还是对我们的产品感兴趣，我们都期待与您取得联系。我们的团队将在24小时内回复您的咨询，为您提供专业的解决方案。
+                            </p>
+                            <p class="text-light/80 mb-6">
+                                米芽科技专注于Unreal Engine技术应用，我们期待与游戏开发者、内容创作者以及各行业合作伙伴共同探索数字体验的无限可能。
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-3 mb-8">
+                                <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                                    <i class="fa fa-check text-primary mr-2"></i>
+                                    专业团队支持
+                                </span>
+                                <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                                    <i class="fa fa-clock-o text-primary mr-2"></i>
+                                    快速响应服务
+                                </span>
+                                <span class="px-4 py-1 bg-primary/20 rounded-full text-sm flex items-center">
+                                    <i class="fa fa-handshake-o text-primary mr-2"></i>
+                                    灵活合作模式
+                                </span>
+                            </div>
+                            
+                            <a href="mailto:1150330484@qq.com" class="w-full inline-block bg-primary hover:bg-primary/80 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center">
+                                <span>立即咨询</span>
+                                <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="py-12 border-t border-primary/20 relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-display font-bold text-glow flex items-center">
+                        <span class="text-primary mr-1"><i class="fa fa-gamepad"></i></span>
+                        <span>米芽Miya</span>
+                    </a>
+                    <p class="text-light/60 mt-2 text-sm max-w-md" data-i18n="footer.copyright">
+                        © 2025 米芽Miya工作室. 保留所有权利.
+                    </p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                    <a href="#about" class="text-light/70 hover:text-primary transition-colors" data-i18n="footer.about">关于我们</a>
+                    <a href="#services" class="text-light/70 hover:text-primary transition-colors" data-i18n="footer.services">服务</a>
+                    <a href="#features" class="text-light/70 hover:text-primary transition-colors">核心优势</a>
+                    <a href="#cases" class="text-light/70 hover:text-primary transition-colors">成功案例</a>
+                    <a href="#products" class="text-light/70 hover:text-primary transition-colors">产品中心</a>
+                    <a href="#contact" class="text-light/70 hover:text-primary transition-colors" data-i18n="footer.contact">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // 星空背景效果
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        
+        // 设置canvas尺寸
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // 创建星星
+        const stars = [];
+        const starCount = 200;
+        
+        for (let i = 0; i < starCount; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.2,
+                opacity: Math.random(),
+                speed: Math.random() * 0.5 + 0.1
+            });
+        }
+        
+        // 绘制星空
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#0a0a1a');
+            gradient.addColorStop(1, '#121228');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制星星
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                ctx.fill();
+                
+                // 星星闪烁效果
+                star.opacity += (Math.random() - 0.5) * 0.01;
+                star.opacity = Math.max(0.1, Math.min(1, star.opacity));
+                
+                // 星星缓慢移动
+                star.x += star.speed;
+                if (star.x > canvas.width) {
+                    star.x = 0;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        drawStars();
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单（如果打开）
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 语言切换功能
+        const translations = {
+            en: {
+                slogan: "Innovative Digital Experience Studio",
+                "about.title": "About Us",
+                "about.founded": "Changsha Miya Technology",
+                "about.description": "Miya is a cutting-edge team specializing in Unreal Engine (UE) technology. We are a lean team with core capabilities in high-quality game development, UE program customization and outsourcing, and professional game marketing video production.",
+                "about.quality": "Quality Assurance",
+                "about.innovation": "Continuous Innovation",
+                "about.collaboration": "Collaboration",
+                "services.title": "Our Services",
+                "services.development.title": "Software Development",
+                "services.development.description": "We provide customized software development services, from functional plugins to enterprise-level solutions, meeting various business needs.",
+                "services.game.title": "Game Development",
+                "services.game.description": "Focused on high-quality game development, from indie games to AAA titles, we create engaging gaming experiences.",
+                "services.vr.title": "VR/AR Content",
+                "services.vr.description": "Creating immersive virtual and augmented reality experiences for education, entertainment, and business sectors.",
+                "services.cloud.title": "Advertising Video Production",
+                "services.cloud.description": "Based on Unreal Engine, we provide professional game marketing video creation and production services, producing high-quality, high-conversion advertising materials.",
+                "contact.title": "Contact Us",
+                "contact.getInTouch": "Contact Information",
+                "contact.email": "Email",
+                "contact.location": "Location",
+                "contact.phone": "Phone",
+                "contact.followUs": "Follow Us",
+                "contact.collaboration": "Collaboration Inquiry",
+                "contact.viewMap": "View on Map",
+                "contact.sendEmail": "Send Email",
+                "contact.makeCall": "Make Call",
+                "footer.copyright": "&copy; 2025 Miya Studio. All rights reserved.",
+                "footer.about": "About",
+                "footer.services": "Services",
+                "footer.contact": "Contact"
+            }
+        };
+        
+        let currentLang = 'zh';
+        
+        document.getElementById('languageToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateLanguage();
+        });
+        
+        function updateLanguage() {
+            if (currentLang === 'en') {
+                document.documentElement.lang = 'en';
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations.en[key]) {
+                        element.innerHTML = translations.en[key];
+                    }
+                });
+            } else {
+                document.documentElement.lang = 'zh-CN';
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    element.innerHTML = element.getAttribute('data-default') || element.innerHTML;
+                });
+            }
+        }
+        
+        // 存储默认文本
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            element.setAttribute('data-default', element.innerHTML);
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // 为业务卡片添加鼠标跟踪效果
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+                card.style.boxShadow = `0 20px 35px -10px rgba(108, 99, 255, 0.15)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+        });
+
+        // 为核心优势卡片添加3D悬停效果
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // 计算旋转角度（限制在小范围内）
+                const rotateY = (x - centerX) / 30;
+                const rotateX = (centerY - y) / 30;
+                
+                // 应用变换，结合已有的缩放和提升效果
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px) scale(1.02)`;
+            });
+        });
+    </script>
+
+
+    </body></html>
